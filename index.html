@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO and link previews: static English text, written by hand -->
+  <title>Process Audit — find what to automate in your business</title>
+  <meta name="description" content="A free tool by Olena Tudos, AI Automation Specialist. Describe a process that takes your team's time, answer a few quick questions and see which steps can be automated.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Process Audit — find what to automate in your business">
+  <meta property="og:description" content="Describe a process that takes your team's time, answer a few quick questions and see which steps can be automated. Free, about 5 minutes, no registration.">
+  <link rel="canonical" href="https://process-audit.vercel.app/">
+  <meta property="og:url" content="https://process-audit.vercel.app/">
+
+  <meta name="theme-color" content="#6D28D9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0a22" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Before the first paint: apply the saved (or system) theme and mark that JavaScript runs -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.setAttribute('data-theme', theme);
+
+      // The HTML already contains English text. Hide it only for visitors who chose
+      // another language, until that language is applied (avoids a flash of English).
+      var lang = null;
+      try { lang = localStorage.getItem('lang'); } catch (e) {}
+      if (lang === 'pl' || lang === 'uk' || lang === 'ru') root.classList.add('js-loading');
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <noscript>
+    <style>
+      /* Without JavaScript: English only, all steps shown one after another, no controls */
+      .lang-switch, .theme-toggle, .step-actions, .progress { display: none !important; }
+    </style>
+  </noscript>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/steps.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" data-i18n="header.brand">Process Audit</a>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" aria-pressed="false" aria-label="Dark theme" title="Dark theme" data-i18n-attr="aria-label:theme.dark|title:theme.dark">
+          <svg class="icon-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+          <svg class="icon-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+          <button type="button" data-lang="en" lang="en"><span aria-hidden="true" data-i18n="lang.enShort">EN</span><span class="visually-hidden" data-i18n="lang.en">English</span></button>
+          <button type="button" data-lang="pl" lang="pl"><span aria-hidden="true" data-i18n="lang.plShort">PL</span><span class="visually-hidden" data-i18n="lang.pl">Polski</span></button>
+          <button type="button" data-lang="uk" lang="uk"><span aria-hidden="true" data-i18n="lang.ukShort">UA</span><span class="visually-hidden" data-i18n="lang.uk">Українська</span></button>
+          <button type="button" data-lang="ru" lang="ru"><span aria-hidden="true" data-i18n="lang.ruShort">RU</span><span class="visually-hidden" data-i18n="lang.ru">Русский</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="tool" tabindex="-1">
+    <div class="container tool-inner">
+
+      <!-- Progress: the visible list is decorative for screen readers; the live region announces the step -->
+      <ol class="progress" aria-hidden="true">
+        <li class="is-current"><span class="progress-dot">1</span><span class="progress-label" data-i18n="progress.start">Start</span></li>
+        <li><span class="progress-dot">2</span><span class="progress-label" data-i18n="progress.describe">Describe</span></li>
+        <li><span class="progress-dot">3</span><span class="progress-label" data-i18n="progress.questions">Questions</span></li>
+        <li><span class="progress-dot">4</span><span class="progress-label" data-i18n="progress.report">Report</span></li>
+      </ol>
+      <p class="visually-hidden" id="step-status" aria-live="polite"></p>
+
+      <form id="audit-form" class="audit-form" novalidate>
+
+        <!-- Step 1. Start -->
+        <section class="step step-start is-active" id="step-start" data-step="start" aria-labelledby="start-title">
+          <p class="eyebrow" data-i18n="start.eyebrow">Free · about 5 minutes · no registration</p>
+          <h1 id="start-title" class="step-title" tabindex="-1" data-i18n="start.title">Find out which parts of your process can be automated</h1>
+          <p class="lead" data-i18n="start.lead">Describe a process that takes your team's time, answer a few quick questions and get a report on what to automate first.</p>
+          <ul class="benefits">
+            <li data-i18n="start.benefit1">The process split into clear steps</li>
+            <li data-i18n="start.benefit2">For each step: automate, assist with AI or keep with a person</li>
+            <li data-i18n="start.benefit3">An estimate of hours saved per month and a first quick win</li>
+          </ul>
+          <div class="step-actions">
+            <button type="button" class="btn btn-primary" data-go="describe" data-i18n="start.cta">Start</button>
+          </div>
+        </section>
+
+        <!-- Step 2. Describe the process -->
+        <section class="step card" id="step-describe" data-step="describe" aria-labelledby="describe-title">
+          <h1 id="describe-title" class="step-title" tabindex="-1" data-i18n="describe.title">Describe the process</h1>
+          <p class="step-lead" data-i18n="describe.lead">In your own words: what happens, who does it, where the data comes from and where it goes. Any language is fine.</p>
+
+          <div class="field">
+            <label for="process" data-i18n="describe.processLabel">Process description</label>
+            <textarea id="process" name="process" rows="7" minlength="50" maxlength="3000" required aria-describedby="process-hint process-count process-error"></textarea>
+            <div class="field-meta">
+              <span class="field-hint" id="process-hint" data-i18n="describe.processHint">From 50 to 3000 characters.</span>
+              <span class="field-count" id="process-count" aria-live="off">0 / 3000</span>
+            </div>
+            <p class="field-error" id="process-error" hidden></p>
+          </div>
+
+          <div class="example">
+            <p class="example-label" data-i18n="describe.exampleLabel">Example (for illustration only)</p>
+            <p class="example-text" data-i18n="describe.exampleText">Customers send orders by email and in a messenger. A manager copies each order into a spreadsheet, checks stock with the warehouse by phone and then emails the customer a confirmation. At the end of the week the manager builds a sales summary by hand.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="industry" data-i18n="describe.industryLabel">Industry</label>
+              <select id="industry" name="industry" required aria-describedby="industry-error">
+                <option value="" data-i18n="common.choose">Choose…</option>
+                <option value="retail" data-i18n="industry.retail">Retail and e-commerce</option>
+                <option value="services" data-i18n="industry.services">Professional services</option>
+                <option value="healthcare" data-i18n="industry.healthcare">Healthcare and beauty</option>
+                <option value="construction" data-i18n="industry.construction">Construction and installation</option>
+                <option value="manufacturing" data-i18n="industry.manufacturing">Manufacturing</option>
+                <option value="logistics" data-i18n="industry.logistics">Logistics and transport</option>
+                <option value="hospitality" data-i18n="industry.hospitality">Hospitality and food</option>
+                <option value="education" data-i18n="industry.education">Education and training</option>
+                <option value="realestate" data-i18n="industry.realestate">Real estate</option>
+                <option value="other" data-i18n="industry.other">Other</option>
+              </select>
+              <p class="field-error" id="industry-error" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="team-size" data-i18n="describe.teamLabel">Team size</label>
+              <select id="team-size" name="teamSize" required aria-describedby="team-size-error">
+                <option value="" data-i18n="common.choose">Choose…</option>
+                <option value="1-5" data-i18n="team.xs">1–5 people</option>
+                <option value="6-20" data-i18n="team.s">6–20 people</option>
+                <option value="21-50" data-i18n="team.m">21–50 people</option>
+                <option value="51-250" data-i18n="team.l">51–250 people</option>
+                <option value="250+" data-i18n="team.xl">More than 250 people</option>
+              </select>
+              <p class="field-error" id="team-size-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="step-actions">
+            <button type="button" class="btn btn-secondary" data-go="start" data-i18n="common.back">Back</button>
+            <button type="button" class="btn btn-primary" data-go="questions" data-i18n="common.next">Next</button>
+          </div>
+        </section>
+
+        <!-- Step 3. Quick questions -->
+        <section class="step card" id="step-questions" data-step="questions" aria-labelledby="questions-title">
+          <h1 id="questions-title" class="step-title" tabindex="-1" data-i18n="questions.title">A few quick questions</h1>
+          <p class="step-lead" data-i18n="questions.lead">Rough numbers are enough. They are used to calculate the time the process takes now.</p>
+
+          <fieldset class="field">
+            <legend data-i18n="questions.frequencyLabel">How often does the process run?</legend>
+            <div class="inline-inputs">
+              <label class="visually-hidden" for="freq-count" data-i18n="questions.frequencyCount">Number of times</label>
+              <input type="number" id="freq-count" name="freqCount" inputmode="numeric" min="1" max="1000" step="1" required aria-describedby="freq-error">
+              <span class="inline-word" aria-hidden="true">×</span>
+              <label class="visually-hidden" for="freq-unit" data-i18n="questions.frequencyUnit">Period</label>
+              <select id="freq-unit" name="freqUnit" required aria-describedby="freq-error">
+                <option value="day" data-i18n="questions.perDay">per day</option>
+                <option value="week" selected data-i18n="questions.perWeek">per week</option>
+                <option value="month" data-i18n="questions.perMonth">per month</option>
+              </select>
+            </div>
+            <p class="field-error" id="freq-error" hidden></p>
+          </fieldset>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="minutes" data-i18n="questions.minutesLabel">Minutes for one run</label>
+              <input type="number" id="minutes" name="minutes" inputmode="numeric" min="1" max="1440" step="1" required aria-describedby="minutes-error">
+              <p class="field-error" id="minutes-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="people" data-i18n="questions.peopleLabel">People involved</label>
+              <input type="number" id="people" name="people" inputmode="numeric" min="1" max="500" step="1" required aria-describedby="people-error">
+              <p class="field-error" id="people-error" hidden></p>
+            </div>
+          </div>
+
+          <fieldset class="field">
+            <legend data-i18n="questions.toolsLabel">Which tools are used now?</legend>
+            <p class="field-hint" data-i18n="questions.toolsHint">Choose all that apply.</p>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="tools" value="email"><span data-i18n="tools.email">Email</span></label>
+              <label class="chip"><input type="checkbox" name="tools" value="spreadsheets"><span data-i18n="tools.spreadsheets">Excel / Google Sheets</span></label>
+              <label class="chip"><input type="checkbox" name="tools" value="crm"><span data-i18n="tools.crm">CRM</span></label>
+              <label class="chip"><input type="checkbox" name="tools" value="messenger"><span data-i18n="tools.messenger">Messenger</span></label>
+              <label class="chip"><input type="checkbox" name="tools" value="paper"><span data-i18n="tools.paper">Paper</span></label>
+              <label class="chip"><input type="checkbox" name="tools" value="other"><span data-i18n="tools.other">Other</span></label>
+            </div>
+          </fieldset>
+
+          <div class="step-actions">
+            <button type="button" class="btn btn-secondary" data-go="describe" data-i18n="common.back">Back</button>
+            <button type="button" class="btn btn-primary" data-go="report" data-i18n="questions.submit">Show the report</button>
+          </div>
+        </section>
+
+        <!-- Step 4. Report (placeholder until the AI stage) -->
+        <section class="step card" id="step-report" data-step="report" aria-labelledby="report-title">
+          <h1 id="report-title" class="step-title" tabindex="-1" data-i18n="report.title">Your report</h1>
+          <div class="placeholder">
+            <p class="placeholder-title" data-i18n="report.placeholderTitle">The report is not connected yet</p>
+            <p data-i18n="report.placeholderText">This is a preview of the steps. In the next version the report will appear here: the process split into steps, what to automate, estimated hours saved and a first quick win.</p>
+          </div>
+          <p class="note" data-i18n="report.disclaimer">The report is an automated estimate, not an offer.</p>
+          <div class="step-actions">
+            <button type="button" class="btn btn-secondary" data-go="questions" data-i18n="common.back">Back</button>
+            <button type="button" class="btn btn-secondary" data-restart data-i18n="report.restart">Start over</button>
+          </div>
+        </section>
+
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <span data-i18n="footer.by">A free tool by</span>
+        <a href="https://olena-tudos-site.vercel.app" data-i18n="footer.author">Olena Tudos</a><span data-i18n="footer.role">, AI Automation Specialist</span>
+      </p>
+      <p class="footer-privacy" data-i18n="footer.privacy">No registration and no cookies. Your description is not stored.</p>
+    </div>
+  </footer>
+</body>
+</html>
