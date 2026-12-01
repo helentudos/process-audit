@@ -1,0 +1,12 @@
+{
+  "name": "process-audit",
+  "private": true,
+  "description": "Process Audit: a free tool that shows which steps of a business process can be automated.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node scripts/check-i18n.js && node scripts/prerender.js --check",
+    "prerender": "node scripts/prerender.js"
+  }
+}
