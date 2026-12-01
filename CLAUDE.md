@@ -24,7 +24,7 @@ Goals:
 
 1. **Start:** headline, one sentence on what the visitor gets, "Start" button.
 2. **Describe the process:** free text (50–3000 characters), industry (select), team size (select).
-3. **Three quick questions** (selects and numbers, no free text):
+3. **A few quick questions** (selects and numbers, no free text):
    - how often the process runs (per day / per week / per month, with a number);
    - how many minutes one run takes;
    - how many people are involved;
