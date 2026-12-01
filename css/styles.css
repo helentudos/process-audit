@@ -378,6 +378,7 @@ main:focus,
   grid-template-columns: minmax(0, 7rem) auto minmax(0, 1fr);
   align-items: center;
   gap: 10px;
+  max-width: 440px;
 }
 .inline-word { color: var(--muted); font-weight: 600; }
 
@@ -393,7 +394,7 @@ main:focus,
 
 /* Multi-select as chips (real checkboxes, styled) */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-.chip {
+.field .chip {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -403,7 +404,7 @@ main:focus,
   border: 1px solid var(--input-border);
   border-radius: 999px;
   background: var(--input-bg);
-  font-weight: 500 !important;
+  font-weight: 500;
   cursor: pointer;
 }
 .chip input {

@@ -23,6 +23,7 @@ window.I18N.uk = {
   "progress.describe": "Опис",
   "progress.questions": "Питання",
   "progress.report": "Звіт",
+  "progress.status": "Крок {current} з {total}: {name}",
 
   "start.eyebrow": "Безкоштовно · близько 5 хвилин · без реєстрації",
   "start.title": "Дізнайтеся, які частини процесу можна автоматизувати",
@@ -35,6 +36,11 @@ window.I18N.uk = {
   "common.back": "Назад",
   "common.next": "Далі",
   "common.choose": "Оберіть…",
+
+  "error.processShort": "Напишіть щонайменше {min} символів (зараз {count}).",
+  "error.processLong": "Вкладіться, будь ласка, у {max} символів.",
+  "error.choose": "Оберіть один із варіантів.",
+  "error.number": "Введіть ціле число від {min} до {max}.",
 
   "describe.title": "Опишіть процес",
   "describe.lead": "Своїми словами: що відбувається, хто це робить, звідки беруться дані і куди потрапляють. Можна писати будь-якою мовою.",

@@ -23,6 +23,7 @@ window.I18N.ru = {
   "progress.describe": "Описание",
   "progress.questions": "Вопросы",
   "progress.report": "Отчёт",
+  "progress.status": "Шаг {current} из {total}: {name}",
 
   "start.eyebrow": "Бесплатно · около 5 минут · без регистрации",
   "start.title": "Узнайте, какие части процесса можно автоматизировать",
@@ -35,6 +36,11 @@ window.I18N.ru = {
   "common.back": "Назад",
   "common.next": "Далее",
   "common.choose": "Выберите…",
+
+  "error.processShort": "Напишите не меньше {min} символов (сейчас {count}).",
+  "error.processLong": "Уложитесь, пожалуйста, в {max} символов.",
+  "error.choose": "Выберите один из вариантов.",
+  "error.number": "Введите целое число от {min} до {max}.",
 
   "describe.title": "Опишите процесс",
   "describe.lead": "Своими словами: что происходит, кто это делает, откуда берутся данные и куда попадают. Можно писать на любом языке.",

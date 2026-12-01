@@ -23,6 +23,7 @@ window.I18N.en = {
   "progress.describe": "Describe",
   "progress.questions": "Questions",
   "progress.report": "Report",
+  "progress.status": "Step {current} of {total}: {name}",
 
   "start.eyebrow": "Free · about 5 minutes · no registration",
   "start.title": "Find out which parts of your process can be automated",
@@ -35,6 +36,11 @@ window.I18N.en = {
   "common.back": "Back",
   "common.next": "Next",
   "common.choose": "Choose…",
+
+  "error.processShort": "Please write at least {min} characters (now {count}).",
+  "error.processLong": "Please keep it within {max} characters.",
+  "error.choose": "Please choose an option.",
+  "error.number": "Enter a whole number from {min} to {max}.",
 
   "describe.title": "Describe the process",
   "describe.lead": "In your own words: what happens, who does it, where the data comes from and where it goes. Any language is fine.",

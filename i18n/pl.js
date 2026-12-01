@@ -23,6 +23,7 @@ window.I18N.pl = {
   "progress.describe": "Opis",
   "progress.questions": "Pytania",
   "progress.report": "Raport",
+  "progress.status": "Krok {current} z {total}: {name}",
 
   "start.eyebrow": "Bezpłatnie · około 5 minut · bez rejestracji",
   "start.title": "Sprawdź, które części procesu można zautomatyzować",
@@ -35,6 +36,11 @@ window.I18N.pl = {
   "common.back": "Wstecz",
   "common.next": "Dalej",
   "common.choose": "Wybierz…",
+
+  "error.processShort": "Napisz co najmniej {min} znaków (teraz {count}).",
+  "error.processLong": "Zmieść się w {max} znakach.",
+  "error.choose": "Wybierz jedną z opcji.",
+  "error.number": "Wpisz liczbę całkowitą od {min} do {max}.",
 
   "describe.title": "Opisz proces",
   "describe.lead": "Własnymi słowami: co się dzieje, kto to robi, skąd pochodzą dane i dokąd trafiają. Możesz pisać w dowolnym języku.",
